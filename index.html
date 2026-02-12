@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Multi-Mode AI Chatbot - Experience AI assistance across multiple specialized modes">
+    <title>MahmudGPT</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External Libraries -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/design-system.css">
+    <link rel="stylesheet" href="styles/glassmorphism.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+
+<body data-theme="dark">
+
+    <!-- Ambient Background -->
+    <div class="background-layer">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container">
+
+        <!-- GEM TOP NAVBAR (AURA v3) -->
+        <nav class="aura-navbar glass gem-border">
+            <div class="nav-left">
+                <div class="brand-group hover-scale">
+                    <div class="brand-logo gem-text">MahmudGPT</div>
+                    <div class="brand-tag">GEM EDITION</div>
+                </div>
+            </div>
+            <div class="nav-center">
+                <div class="nav-links desktop-only">
+                    <a href="#" class="nav-link active">Intelligence</a>
+                    <a href="#" class="nav-link">Studio</a>
+                    <a href="#" class="nav-link">Gem Vault</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="user-actions">
+                    <div id="message-quota" class="quota-hud desktop-only">
+                        <span class="quota-count">0/30</span>
+                        <div class="quota-bar">
+                            <div class="quota-fill"></div>
+                        </div>
+                    </div>
+                    <button id="theme-toggle" class="theme-toggle glass-button" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobile-menu-toggle" class="mobile-menu-toggle glass-button mobile-only"
+                        aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="developer-identity desktop-only">
+                        <span class="dev-name">Tasnim Mahmud</span>
+                        <span class="dev-status">Lead Architect</span>
+                    </div>
+                    <div class="user-profile-mini gem-glow">
+                        <img src="assets/tasnim_mahmud.png" alt="Tasnim Mahmud" class="mini-avatar">
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="app-shell">
+            <!-- Zenith Mode Sidebar -->
+            <aside id="mode-selector" class="mode-selector">
+                <div class="sidebar-top">
+                    <div class="zenith-logo-box">
+                        <div class="zenith-logo gem-text">M</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-label">INTELLIGENCE</div>
+
+                <!-- Mode Navigation -->
+                <nav class="mode-nav" role="navigation" aria-label="Mode selection">
+                    <button class="mode-btn active" data-mode="assistant" data-color="#bb86fc">
+                        <span class="mode-icon"><i class="fas fa-sparkles"></i></span>
+                        <span class="mode-name">Assistant</span>
+                    </button>
+                    <button class="mode-btn" data-mode="codex" data-color="#03dac6">
+                        <span class="mode-icon"><i class="fas fa-terminal"></i></span>
+                        <span class="mode-name">Codex</span>
+                    </button>
+                    <button class="mode-btn" data-mode="thinking" data-color="#ff79c6">
+                        <span class="mode-icon"><i class="fas fa-brain"></i></span>
+                        <span class="mode-name">Thinking</span>
+                    </button>
+                    <button class="mode-btn" data-mode="research" data-color="#8be9fd">
+                        <span class="mode-icon"><i class="fas fa-atom"></i></span>
+                        <span class="mode-name">Research</span>
+                    </button>
+                    <button class="mode-btn locked" data-mode="news" data-color="#ef4444">
+                        <span class="mode-icon"><i class="fas fa-newspaper"></i></span>
+                        <span class="mode-name">News</span>
+                    </button>
+                    <button class="mode-btn" data-mode="deep-research" data-color="#50fa7b">
+                        <span class="mode-icon"><i class="fas fa-microscope"></i></span>
+                        <span class="mode-name">Deep Research</span>
+                    </button>
+                    <button class="mode-btn locked" data-mode="math" data-color="#ffb86c">
+                        <span class="mode-icon"><i class="fas fa-infinity"></i></span>
+                        <span class="mode-name">Math</span>
+                    </button>
+                    <button class="mode-btn locked" data-mode="analyst" data-color="#06b6d4">
+                        <span class="mode-icon"><i class="fas fa-chart-bar"></i></span>
+                        <span class="mode-name">Analyst</span>
+                    </button>
+                    <button class="mode-btn" data-mode="writer" data-color="#ff79c6">
+                        <span class="mode-icon"><i class="fas fa-pen-nib"></i></span>
+                        <span class="mode-name">Writer</span>
+                    </button>
+                    <button class="mode-btn" data-mode="image" data-color="#bd93f9">
+                        <span class="mode-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
+                        <span class="mode-name">Image Studio</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <a href="https://wa.me/8801782242874" class="upgrade-gem-btn gem-btn-glow">
+                        <i class="fas fa-gem"></i>
+                        <span class="mode-name">Upgrade to Pro</span>
+                    </a>
+                    <button class="sidebar-action-btn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Workspace -->
+            <div class="main-workspace">
+                <main class="main-content">
+
+                    <!-- Chat Area -->
+                    <!-- Chat Area -->
+                    <div id="chat-canvas" class="chat-canvas">
+                        <div id="chat-messages" class="chat-messages">
+                            <!-- Welcome Message -->
+                            <div class="welcome-message animate-fade-in">
+                                <div class="welcome-logo-container">
+                                    <div class="welcome-logo text-flow">M</div>
+                                    <div class="welcome-glow"></div>
+                                </div>
+                                <h1 class="welcome-title text-flow">How can I help?</h1>
+                                <p class="welcome-subtitle">Professional Multi-Mode AI Hub</p>
+
+                                <div class="suggestion-chips">
+                                    <button class="chip" onclick="setInput('Write a Python web scraper')">Write a Python
+                                        web
+                                        scraper</button>
+                                    <button class="chip" onclick="setInput('Explain quantum computing')">Explain quantum
+                                        computing</button>
+                                    <button class="chip" onclick="setInput('Solve ∫x²dx step-by-step')">Solve ∫x²dx
+                                        step-by-step</button>
+                                    <button class="chip" onclick="setInput('Deep research on AI ethics')">Deep research
+                                        on AI
+                                        ethics</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Canvas Area -->
+                    <div id="dynamic-canvas" class="dynamic-canvas" style="display: none;">
+
+                        <!-- Code/Math Canvas -->
+                        <div id="code-canvas" class="canvas-panel glass panel-frost" style="display: none;">
+                            <div class="canvas-header">
+                                <h3 class="canvas-title">Code Preview</h3>
+                                <button class="canvas-close press-effect" aria-label="Close canvas">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="code-content" class="canvas-content">
+                                <!-- Code/Math content will be inserted here -->
+                            </div>
+                        </div>
+
+                        <!-- Writing/Research Canvas -->
+                        <div id="writing-canvas" class="canvas-panel glass panel-frost" style="display: none;">
+                            <div class="canvas-header">
+                                <h3 class="canvas-title">Document</h3>
+                                <button class="canvas-close press-effect" aria-label="Close canvas">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="writing-content" class="canvas-content">
+                                <!-- Writing/Research content will be inserted here -->
+                            </div>
+                        </div>
+
+                        <!-- Image Canvas -->
+                        <div id="image-canvas" class="canvas-panel glass panel-frost" style="display: none;">
+                            <div class="canvas-header">
+                                <h3 class="canvas-title">Generated Images</h3>
+                                <button class="canvas-close press-effect" aria-label="Close canvas">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="image-content" class="canvas-content image-grid">
+                                <!-- Images will be inserted here -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <form id="chat-form" class="input-form">
+                            <input type="file" id="file-upload" style="display: none;"
+                                accept="image/*,.txt,.js,.py,.pdf,.css,.html">
+                            <div class="input-wrapper-glass">
+                                <button type="button" id="attach-button" class="input-action-btn glass-btn-icon"
+                                    title="Attach file">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <input type="text" id="message-input" class="message-input glass-input focus-glow"
+                                    placeholder="Type your message..." autocomplete="off" aria-label="Message input" />
+                                <button type="button" class="input-action-btn glass-btn-icon" title="Voice input">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button type="submit" id="send-button"
+                                    class="send-button glass-button hover-scale-sm press-effect"
+                                    aria-label="Send message">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                        <div class="footer-text">MahmudGPT by Tasnim Mahmud</div>
+                    </div>
+
+                </main>
+            </div> <!-- End main-workspace -->
+        </div> <!-- End app-shell -->
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- PRO SUBSCRIPTION MODAL -->
+    <div id="subscription-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass gem-frost animate-pop-in">
+            <div class="modal-header">
+                <div class="gem-icon-large"><i class="fas fa-gem"></i></div>
+                <h2 class="mod-title gem-text">Unlock Mahmud Pro</h2>
+                <p class="mod-subtitle">You've reached your daily limit of 30 messages.</p>
+            </div>
+            <div class="modal-features">
+                <div class="feat"><i class="fas fa-bolt"></i> Unlimited High-Speed Chat</div>
+                <div class="feat"><i class="fas fa-brain"></i> Advanced Thinking Models</div>
+                <div class="feat"><i class="fas fa-magic"></i> Exclusive Gem UI Themes</div>
+            </div>
+            <div class="modal-footer">
+                <a href="https://wa.me/8801782242874" class="pro-btn gem-btn-glow">
+                    <span>Upgrade to Pro</span>
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <button class="modal-close-btn" onclick="closeProModal()">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ZENITH ACTION CENTER (REFURBISHED) -->
+    <div id="build-popup" class="zenith-action-hub animate-float" title="Build with Mahmud">
+        <div class="hub-ring"></div>
+        <div class="hub-icon gem-glow"><i class="fas fa-hand-holding-magic"></i></div>
+        <div class="hub-label gem-text">Build with Mahmud</div>
+    </div>
+    <!-- Scripts -->
+    <script src="scripts/api.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/modes.js"></script>
+    <script src="scripts/canvas.js"></script>
+    <script src="scripts/chat.js"></script>
+    <script src="scripts/particles.js"></script>
+    <script src="scripts/app.js"></script>
+
+</body>
+
+</html>

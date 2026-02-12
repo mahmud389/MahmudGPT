@@ -1,0 +1,156 @@
+/* ==========================================
+   ULTRA-PREMIUM DESIGN SYSTEM
+   ========================================== */
+
+:root {
+  /* === COLOR SYSTEM: DEEP SPACE === */
+
+  /* Backgrounds */
+  --bg-space-black: #000000;
+  /* True Black */
+  --bg-deep-void: #030305;
+  --bg-nebula: #0a0a12;
+  --bg-glass: rgba(5, 5, 10, 0.7);
+  /* Darker glass */
+  --bg-panel: rgba(10, 10, 15, 0.8);
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  /* Brighter secondary */
+  --text-tertiary: #94a3b8;
+
+  /* Accents (Neon) - Hyper Vibrant */
+  --neon-blue: #00ffff;
+  --neon-purple: #d000ff;
+  --neon-pink: #ff0066;
+  --neon-green: #00ffaa;
+  --neon-orange: #ffaa00;
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(189, 0, 255, 0.2));
+  --gradient-text: linear-gradient(to right, #ffffff, #a1a1aa);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Mode Colors (Vibrant) */
+  --color-assistant: #6366f1;
+  --color-codex: #10b981;
+  --color-thinking: #8b5cf6;
+  --color-research: #0ea5e9;
+  --color-deep-research: #3b82f6;
+  --color-math: #f59e0b;
+  --color-analyst: #06b6d4;
+  --color-creative: #ec4899;
+  --color-writer: #f97316;
+  --color-image: #a855f7;
+  --color-guided: #14b8a6;
+
+  /* Active Accent */
+  --color-accent: var(--color-assistant);
+  --color-accent-glow: rgba(99, 102, 241, 0.5);
+  /* Stronger glow */
+
+  /* === TYPOGRAPHY === */
+  --font-sans: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  /* More techy */
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-display: 4rem;
+  /* Huge headers */
+  --leading-relaxed: 1.625;
+
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+
+  /* === SPACING === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* === RADIUS === */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* === SHADOWS (COLORED) === */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-neon: 0 0 20px var(--color-accent-glow), 0 0 40px var(--color-accent-glow);
+
+  /* === Z-INDEX === */
+  --z-background: -1;
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-modal: 1000;
+
+  /* === TRANSITIONS === */
+  --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 700ms;
+  --transition-base: all var(--duration-normal) var(--ease-smooth);
+  --transition-fast: all var(--duration-fast) var(--ease-smooth);
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-space-black);
+  color: var(--text-primary);
+  overflow: hidden;
+  /* App-like feel */
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

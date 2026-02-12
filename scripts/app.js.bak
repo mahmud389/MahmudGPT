@@ -1,0 +1,186 @@
+// ==========================================
+// MAIN APPLICATION CONTROLLER (APEX v6.1)
+// ==========================================
+
+class App {
+    constructor() {
+        window.app = this; // Global availability immediately
+        this.currentMode = 'assistant';
+        this.currentTheme = this.loadTheme();
+        this.messageCount = this.loadMessageCount();
+        this.maxMessages = 30;
+
+        // Small delay to ensure all canvas/chat managers are loaded from other files
+        setTimeout(() => this.initialize(), 100);
+    }
+
+    initialize() {
+        this.applyTheme(this.currentTheme);
+        this.updateQuotaDisplay();
+        this.bindAllEvents();
+
+        if (window.MODES) {
+            this.updateAccentColor(MODES[this.currentMode].color);
+        }
+        console.log("💎 MahmudGPT Apex Edition (v6.1) - Solid & Interactive");
+    }
+
+    bindAllEvents() {
+        // 1. Navbar: Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.onclick = (e) => {
+                e.preventDefault();
+                this.toggleTheme();
+            };
+        }
+
+        // 2. Navbar: Mobile Menu Hub
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const sidebar = document.getElementById('mode-selector');
+        if (menuBtn && sidebar) {
+            menuBtn.onclick = (e) => {
+                e.preventDefault();
+                sidebar.classList.toggle('active');
+                const i = menuBtn.querySelector('i');
+                if (i) {
+                    i.classList.toggle('fa-bars');
+                    i.classList.toggle('fa-times');
+                }
+            };
+        }
+
+        // 3. Sidebar: Mode Selection
+        const modeButtons = document.querySelectorAll('.mode-btn');
+        modeButtons.forEach(btn => {
+            btn.onclick = (e) => {
+                const mode = btn.dataset.mode;
+                const color = btn.dataset.color;
+                this.switchMode(mode, color);
+
+                // Sync UI active state
+                modeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Auto-close menu on mobile
+                if (window.innerWidth <= 768 && sidebar) {
+                    sidebar.classList.remove('active');
+                    const i = menuBtn?.querySelector('i');
+                    if (i) {
+                        i.classList.add('fa-bars');
+                        i.classList.remove('fa-times');
+                    }
+                }
+            };
+        });
+
+        // 4. Action Center: Build with Mahmud
+        const actionHub = document.getElementById('build-popup');
+        if (actionHub) {
+            actionHub.onclick = () => {
+                console.log("🚀 Zenith Hub Triggered");
+                // Open WhatsApp or specific center action
+                window.open('https://wa.me/8801782242874', '_blank');
+            };
+        }
+
+        // 5. Sidebar: Collapse (Double Click)
+        if (sidebar) {
+            sidebar.ondblclick = (e) => {
+                if (e.target === sidebar || e.target.closest('.sidebar-top')) {
+                    sidebar.classList.toggle('collapsed');
+                }
+            };
+        }
+    }
+
+    switchMode(mode, color) {
+        this.currentMode = mode;
+        this.updateAccentColor(color);
+
+        if (window.chatManager) {
+            window.chatManager.setMode(mode);
+        }
+
+        if (window.canvasManager) {
+            window.canvasManager.hideCanvas();
+        }
+
+        if (window.MODES && MODES[mode]) {
+            this.updateSuggestionChips(MODES[mode].prompts);
+        }
+        console.log(`🎯 Mode Active: ${mode}`);
+    }
+
+    toggleTheme() {
+        this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(this.currentTheme);
+        localStorage.setItem('theme', this.currentTheme);
+    }
+
+    applyTheme(theme) {
+        document.body.dataset.theme = theme;
+        const icon = document.querySelector('#theme-toggle i');
+        if (icon) {
+            icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+    }
+
+    updateAccentColor(color) {
+        if (!color) return;
+        document.documentElement.style.setProperty('--color-accent', color);
+        document.documentElement.style.setProperty('--color-accent-glow', `${color}33`);
+
+        if (window.particleSystem) {
+            window.particleSystem.updateColors(color);
+        }
+    }
+
+    updateSuggestionChips(prompts) {
+        const container = document.querySelector('.suggestion-chips');
+        if (!container || !prompts) return;
+
+        container.style.opacity = '0';
+        setTimeout(() => {
+            container.innerHTML = prompts.map(p =>
+                `<button class="chip" onclick="window.app.setInput('${p}')">${p}</button>`
+            ).join('');
+            container.style.opacity = '1';
+        }, 300);
+    }
+
+    setInput(text) {
+        const input = document.getElementById('message-input');
+        if (input) {
+            input.value = text;
+            input.focus();
+            input.dispatchEvent(new Event('input'));
+        }
+    }
+
+    /* === QUOTA & THEME LOADERS === */
+    loadMessageCount() {
+        const data = JSON.parse(localStorage.getItem('mahmud_quota') || '{"count": 0, "date": ""}');
+        return data.date === new Date().toDateString() ? data.count : 0;
+    }
+
+    updateQuotaDisplay() {
+        const fill = document.querySelector('.quota-fill');
+        const text = document.querySelector('.quota-count');
+        if (fill && text) {
+            const percent = (this.messageCount / this.maxMessages) * 100;
+            fill.style.width = `${percent}%`;
+            text.textContent = `${this.messageCount}/${this.maxMessages}`;
+        }
+    }
+
+    loadTheme() { return localStorage.getItem('theme') || 'dark'; }
+}
+
+// Global Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    new App();
+});
+
+// Particle Sync Hook
+window.setInput = (t) => window.app?.setInput(t);

@@ -1,0 +1,275 @@
+/* ==========================================
+   ADVANCED ANIMATION SYSTEM
+   ========================================== */
+
+/* === LIVING BACKGROUND === */
+.background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    /* Deep background */
+    background: var(--bg-space-black);
+    overflow: hidden;
+    pointer-events: none;
+    /* Ignore all clicks */
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: float-orb 20s infinite ease-in-out alternate;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+    top: -10%;
+    left: -10%;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--neon-blue), transparent 70%);
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--neon-pink), transparent 70%);
+    top: 40%;
+    left: 40%;
+    animation-duration: 30s;
+    opacity: 0.1;
+}
+
+.noise-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: -1;
+    /* Inside background layer */
+}
+
+@keyframes float-orb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(50px, 30px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 50px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+/* === REVEAL ANIMATIONS === */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.animate-fade-in {
+    animation: slideUpFade var(--duration-normal) var(--ease-smooth) forwards;
+}
+
+/* === MESSAGE ANIMATIONS === */
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === GLOW PULSE === */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px var(--color-accent-glow);
+    }
+
+    50% {
+        box-shadow: 0 0 30px var(--color-accent-glow), 0 0 10px var(--color-accent);
+    }
+}
+
+.focus-glow:focus {
+    animation: pulse-glow 2s infinite;
+}
+
+/* === TYPING INDICATOR === */
+@keyframes typing-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-6px);
+        opacity: 1;
+        color: var(--color-accent);
+    }
+}
+
+.typing-dot {
+    animation: typing-bounce 1s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+/* === HOLOGRAPHIC SHINE === */
+@keyframes holo-shine {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: -200% center;
+    }
+}
+
+.shine-effect {
+    background: linear-gradient(120deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.4) 50%,
+            transparent 70%);
+    background-size: 200% auto;
+    animation: holo-shine 3s linear infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.button-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.button-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            transparent);
+    transform: skewX(-20deg);
+    animation: shine-sweep 6s infinite;
+}
+
+@keyframes shine-sweep {
+    0% {
+        left: -150%;
+    }
+
+    20% {
+        left: 150%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+/* === ROTATING BORDER === */
+@keyframes rotate-border {
+    0% {
+        --angle: 0deg;
+    }
+
+    100% {
+        --angle: 360deg;
+    }
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.neon-border {
+    position: relative;
+    border: 1px solid transparent;
+    /* Fallback */
+}
+
+/* Modern browsers support direct border-image gradient animation, 
+   but for others we use pseudo-elements */
+.neon-border::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: conic-gradient(from var(--angle),
+            transparent 0%,
+            var(--color-accent) 20%,
+            transparent 40%);
+    animation: rotate-border 4s linear infinite;
+    border-radius: inherit;
+    opacity: 0.6;
+}
+
+/* === INTERACTION UTILS === */
+.hover-scale {
+    transition: transform var(--duration-fast) var(--ease-smooth);
+}
+
+.hover-scale:hover {
+    transform: scale(1.02);
+}
+
+.hover-scale-sm {
+    transition: transform var(--duration-fast) var(--ease-smooth);
+}
+
+.hover-scale-sm:hover {
+    transform: scale(1.05);
+}
+
+.press-effect:active {
+    transform: scale(0.96);
+}
